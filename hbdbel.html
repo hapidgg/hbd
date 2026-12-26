@@ -1,0 +1,1621 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+<title>Happy Birthday Abel! 🎂</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    -webkit-tap-highlight-color:transparent;
+}
+
+:root{
+    --bg:#090514;
+    --purple:#a855f7;
+    --pink:#ec4899;
+    --light:#e9d5ff;
+    --white:#ffffff;
+    --duration:650ms;
+    --ease:cubic-bezier(.22,1,.36,1);
+}
+
+html,body{
+    width:100%;
+    height:100%;
+    overflow:hidden;
+    background:var(--bg);
+    color:white;
+    font-family:'Poppins',Arial,sans-serif;
+}
+
+body{
+    background:
+    radial-gradient(ellipse at 15% 20%,
+    #36105e 0%,transparent 48%),
+    radial-gradient(ellipse at 85% 80%,
+    #4a154f 0%,transparent 45%),
+    #090514;
+}
+
+button,a{
+    font-family:inherit;
+    cursor:pointer;
+}
+
+button{
+    border:none;
+    color:white;
+}
+
+#app{
+    position:relative;
+    width:100%;
+    height:100vh;
+    height:100dvh;
+    overflow:hidden;
+    isolation:isolate;
+}
+
+/* BACKGROUND */
+
+#stars{
+    position:absolute;
+    inset:0;
+    overflow:hidden;
+    pointer-events:none;
+    z-index:0;
+}
+
+.star{
+    position:absolute;
+    width:3px;
+    height:3px;
+    background:white;
+    border-radius:50%;
+    animation:twinkle 3s ease-in-out infinite alternate;
+}
+
+@keyframes twinkle{
+    0%{
+        opacity:.15;
+        transform:scale(.5);
+    }
+    100%{
+        opacity:1;
+        transform:scale(1.5);
+    }
+}
+
+/* SMOOTH SLIDE TRANSITION */
+
+.slide{
+    position:absolute;
+    inset:0;
+
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+
+    padding:75px 22px 90px;
+    text-align:center;
+
+    overflow-y:auto;
+    scrollbar-width:none;
+
+    opacity:0;
+    visibility:hidden;
+    pointer-events:none;
+
+    transform:translate3d(45px,0,0) scale(.97);
+    filter:blur(5px);
+
+    transition:
+    opacity var(--duration) var(--ease),
+    transform var(--duration) var(--ease),
+    filter var(--duration) var(--ease),
+    visibility var(--duration);
+
+    will-change:opacity,transform;
+    z-index:1;
+}
+
+.slide::-webkit-scrollbar{
+    display:none;
+}
+
+.slide.active{
+    opacity:1;
+    visibility:visible;
+    pointer-events:auto;
+
+    transform:translate3d(0,0,0) scale(1);
+    filter:blur(0);
+
+    z-index:3;
+}
+
+.slide.exit-left{
+    opacity:0;
+    visibility:visible;
+    transform:translate3d(-45px,0,0) scale(.97);
+    filter:blur(5px);
+    z-index:2;
+}
+
+.slide.exit-right{
+    opacity:0;
+    visibility:visible;
+    transform:translate3d(45px,0,0) scale(.97);
+    filter:blur(5px);
+    z-index:2;
+}
+
+.slide.prepare-left{
+    transition:none;
+    transform:translate3d(-45px,0,0) scale(.97);
+    opacity:0;
+    filter:blur(5px);
+    visibility:hidden;
+}
+
+/* CONTENT ANIMATION */
+
+.slide.active > .tag,
+.slide.active > h1,
+.slide.active > h2,
+.slide.active > p,
+.slide.active > .glass,
+.slide.active > .photo,
+.slide.active > .photo-grid,
+.slide.active > .social,
+.slide.active > .big-emoji,
+.slide.active > .age,
+.slide.active > .gift,
+.slide.active > .cake{
+    animation:contentIn .8s var(--ease) both;
+}
+
+@keyframes contentIn{
+    from{
+        opacity:0;
+        translate:0 16px;
+    }
+    to{
+        opacity:1;
+        translate:0 0;
+    }
+}
+
+.slide.active > h1,
+.slide.active > h2{
+    animation-delay:.08s;
+}
+
+.slide.active > p,
+.slide.active > .glass,
+.slide.active > .social{
+    animation-delay:.15s;
+}
+
+/* TEXT */
+
+h1,h2,h3,p{
+    overflow-wrap:break-word;
+}
+
+h1{
+    font-size:clamp(42px,11vw,90px);
+    font-weight:900;
+    line-height:1.1;
+}
+
+h2{
+    font-size:clamp(27px,7vw,48px);
+    line-height:1.2;
+    margin-bottom:18px;
+}
+
+p{
+    font-size:clamp(14px,4vw,18px);
+    line-height:1.8;
+    color:#e4d9f2;
+}
+
+.gradient{
+    background:linear-gradient(
+    135deg,#e9d5ff,#c084fc,#f472b6);
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+}
+
+.tag{
+    display:inline-block;
+    padding:7px 17px;
+    border:1px solid #a855f755;
+    background:#a855f71a;
+    color:#e9d5ff;
+    border-radius:50px;
+    font-size:11px;
+    font-weight:700;
+    letter-spacing:2px;
+    margin-bottom:20px;
+}
+
+/* EMOJI */
+
+.big-emoji{
+    font-size:clamp(65px,18vw,115px);
+    margin-bottom:20px;
+    filter:drop-shadow(0 0 20px #c084fc66);
+}
+
+.float{
+    animation:float 3s ease-in-out infinite;
+}
+
+@keyframes float{
+    0%,100%{
+        transform:translateY(0);
+    }
+    50%{
+        transform:translateY(-12px);
+    }
+}
+
+/* BUTTON */
+
+.btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    padding:15px 28px;
+    border-radius:50px;
+
+    background:linear-gradient(
+    135deg,#9333ea,#db2777);
+
+    font-size:15px;
+    font-weight:700;
+
+    box-shadow:0 5px 25px #a855f744;
+
+    transition:
+    transform .25s ease,
+    box-shadow .25s ease;
+
+    text-decoration:none;
+    color:white;
+}
+
+.btn:active{
+    transform:scale(.94);
+}
+
+.btn-outline{
+    background:#ffffff0c;
+    border:1px solid #ffffff33;
+    box-shadow:none;
+}
+
+/* GLASS CARD */
+
+.glass{
+    width:100%;
+    max-width:480px;
+    padding:25px;
+    border-radius:25px;
+
+    border:1px solid #ffffff20;
+
+    background:linear-gradient(
+    145deg,#ffffff12,#ffffff05);
+
+    backdrop-filter:blur(12px);
+    box-shadow:0 10px 40px #0004;
+}
+
+/* HEADER */
+
+.topbar{
+    position:absolute;
+    top:0;
+    left:0;
+    right:0;
+    z-index:20;
+
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+
+    padding:14px 18px;
+}
+
+.brand{
+    font-size:12px;
+    font-weight:800;
+    letter-spacing:2px;
+    color:#e9d5ff;
+}
+
+.music-btn{
+    width:42px;
+    height:42px;
+    border-radius:50%;
+    background:#ffffff12;
+    border:1px solid #ffffff25;
+    font-size:19px;
+}
+
+/* PROGRESS */
+
+.progress{
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:4px;
+    background:#ffffff15;
+    z-index:30;
+}
+
+#progressFill{
+    height:100%;
+    width:0;
+
+    background:linear-gradient(
+    90deg,#a855f7,#ec4899);
+
+    transition:width .65s var(--ease);
+}
+
+/* NAVIGATION */
+
+.nav{
+    position:absolute;
+    bottom:0;
+    left:0;
+    right:0;
+    z-index:20;
+
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+
+    padding:12px 18px
+    calc(14px + env(safe-area-inset-bottom));
+
+    background:linear-gradient(
+    transparent,#090514cc);
+}
+
+.nav button{
+    width:43px;
+    height:43px;
+    border-radius:50%;
+
+    background:#ffffff15;
+    border:1px solid #ffffff25;
+
+    font-size:24px;
+
+    transition:
+    opacity .3s,
+    transform .2s;
+}
+
+.nav button:active{
+    transform:scale(.88);
+}
+
+.nav button:disabled{
+    opacity:.25;
+}
+
+#pageNum{
+    font-size:12px;
+    letter-spacing:2px;
+    color:#d8b4fe;
+}
+
+.dots{
+    display:flex;
+    gap:5px;
+    justify-content:center;
+    margin-top:6px;
+}
+
+.dot{
+    width:5px;
+    height:5px;
+    border-radius:20px;
+    background:#ffffff30;
+    transition:all .4s var(--ease);
+}
+
+.dot.on{
+    width:15px;
+    background:#c084fc;
+}
+
+/* AGE */
+
+.age{
+    font-size:clamp(85px,25vw,170px);
+    font-weight:900;
+    line-height:1.2;
+    text-shadow:0 0 35px #a855f777;
+}
+
+/* PHOTO */
+
+.photo{
+    width:100%;
+    max-width:300px;
+    max-height:42vh;
+    aspect-ratio:3/4;
+    object-fit:cover;
+
+    border-radius:22px;
+    border:2px solid #c084fc88;
+
+    box-shadow:0 0 30px #a855f744;
+    margin-bottom:16px;
+}
+
+.photo-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:9px;
+
+    width:100%;
+    max-width:420px;
+    margin:15px 0;
+}
+
+.photo-grid img{
+    width:100%;
+    aspect-ratio:3/4;
+    object-fit:cover;
+
+    border-radius:13px;
+    border:1px solid #ffffff30;
+
+    transition:transform .3s ease;
+}
+
+.photo-grid img:active{
+    transform:scale(.95);
+}
+
+/* SOCIAL */
+
+.social{
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+
+    width:100%;
+    max-width:350px;
+}
+
+.social a{
+    display:flex;
+    align-items:center;
+    gap:14px;
+
+    padding:16px;
+    border-radius:16px;
+
+    background:#ffffff0b;
+    border:1px solid #ffffff20;
+
+    text-decoration:none;
+    color:white;
+    text-align:left;
+}
+
+.social small{
+    color:#c4b5d4;
+}
+
+.social-icon{
+    font-size:28px;
+}
+
+/* BALLOON GAME */
+
+.balloon-area{
+    position:relative;
+    width:100%;
+    max-width:380px;
+    height:260px;
+
+    overflow:hidden;
+    border-radius:20px;
+
+    background:#ffffff08;
+    border:1px solid #ffffff15;
+
+    margin:15px 0;
+}
+
+.balloon{
+    position:absolute;
+
+    width:48px;
+    height:60px;
+    border-radius:50%;
+
+    background:
+    radial-gradient(circle at 30% 25%,
+    #ffffffaa,transparent 25%),var(--c);
+
+    box-shadow:inset -6px -7px 10px #0002;
+
+    animation:balloonFloat 3s ease-in-out infinite alternate;
+}
+
+.balloon:after{
+    content:"";
+    position:absolute;
+    top:98%;
+    left:43%;
+
+    width:8px;
+    height:8px;
+
+    background:var(--c);
+    clip-path:polygon(50% 0,0 100%,100% 100%);
+}
+
+@keyframes balloonFloat{
+    from{
+        transform:translateY(0) rotate(-6deg);
+    }
+    to{
+        transform:translateY(-12px) rotate(6deg);
+    }
+}
+
+/* GIFT */
+
+.gift{
+    font-size:110px;
+    cursor:pointer;
+}
+
+.shake{
+    animation:giftShake 1.5s infinite;
+}
+
+@keyframes giftShake{
+    0%,80%,100%{
+        transform:rotate(0);
+    }
+    85%{
+        transform:rotate(-10deg);
+    }
+    95%{
+        transform:rotate(10deg);
+    }
+}
+
+.cake{
+    font-size:100px;
+}
+
+.message{
+    text-align:left;
+}
+
+.message p{
+    margin-bottom:12px;
+}
+
+/* CONFETTI */
+
+#confetti{
+    position:fixed;
+    inset:0;
+    width:100%;
+    height:100%;
+    pointer-events:none;
+    z-index:99;
+}
+
+/* RESPONSIVE */
+
+@media(max-height:600px){
+
+    .slide{
+        justify-content:flex-start;
+        padding-top:65px;
+        padding-bottom:75px;
+    }
+
+    .big-emoji{
+        font-size:55px;
+        margin-bottom:8px;
+    }
+
+    .photo{
+        max-width:190px;
+    }
+
+    .glass{
+        padding:16px;
+    }
+
+    .balloon-area{
+        height:180px;
+    }
+
+    .gift,.cake{
+        font-size:65px;
+    }
+}
+
+@media(prefers-reduced-motion:reduce){
+
+    *{
+        animation-duration:.01ms !important;
+        animation-iteration-count:1 !important;
+        transition-duration:.01ms !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div id="app">
+
+<div id="stars"></div>
+
+<div class="progress">
+    <div id="progressFill"></div>
+</div>
+
+<header class="topbar">
+
+    <div class="brand">
+        ✦ Abel BIRTHDAY
+    </div>
+
+    <button class="music-btn"
+    id="musicBtn"
+    onclick="toggleMusic()"
+    aria-label="Musik">
+        ♫
+    </button>
+
+</header>
+
+<audio id="music" loop preload="auto">
+    <source src="musik/birthday.mp3"
+    type="audio/mpeg">
+</audio>
+
+<!-- SLIDE 1 -->
+
+<section class="slide active">
+
+    <div class="big-emoji">
+        <div class="float">🎁</div>
+    </div>
+
+    <div class="tag">SPECIAL SURPRISE</div>
+
+    <h1 class="gradient">For Abel </h1>
+
+    <p style="margin:18px 0 25px">
+        Ada hadiah kecil buat kamu!
+    </p>
+
+    <button class="btn" onclick="startBirthday()">
+        🎁 Buka Hadiah
+    </button>
+
+</section>
+
+<!-- SLIDE 2 -->
+
+<section class="slide">
+
+    <div class="big-emoji">
+        <div class="float">✨</div>
+    </div>
+
+    <div class="tag">TODAY IS YOUR DAY</div>
+
+    <h1 class="gradient">
+        Happy<br>Birthday!
+    </h1>
+
+    <p style="margin:18px 0">
+        Hari spesial untuk seseorang yang spesial.
+    </p>
+
+    <button class="btn" onclick="nextSlide()">
+        Lanjut ➜
+    </button>
+
+</section>
+
+<!-- SLIDE 3 -->
+
+<section class="slide">
+
+    <div class="big-emoji">
+        <div class="float">🎂</div>
+    </div>
+
+    <div class="tag">HAPPY BIRTHDAY</div>
+
+    <h1 class="gradient">Abel </h1>
+
+    <p style="margin-top:15px">
+        Selamat ulang tahun!
+    </p>
+
+</section>
+
+<!-- SLIDE 4 -->
+
+<section class="slide">
+
+    <div class="tag">BIRTHDAY DATE</div>
+
+    <div class="big-emoji">
+        <div class="float">📅</div>
+    </div>
+
+    <h2 class="gradient">
+        27 Desember
+    </h2>
+
+    <h2>2010</h2>
+
+    <p>
+        Hari di mana seseorang yang istimewa lahir.
+    </p>
+
+</section>
+
+<!-- SLIDE 5 -->
+
+<section class="slide">
+
+    <div class="tag">NEW AGE UNLOCKED</div>
+
+    <div class="age gradient">16</div>
+
+    <h2>Years Old</h2>
+
+    <p>
+        Selamat memasuki usia 16 tahun!
+        Semoga tahun ini penuh cerita indah.
+    </p>
+
+    <div style="margin-top:20px;font-size:35px">
+        🎉 🎈 ✨
+    </div>
+
+</section>
+
+<!-- SLIDE 6 -->
+
+<section class="slide">
+
+    <div class="tag">SPECIAL PHOTO</div>
+
+    <img class="photo"
+    src="foto/foto1.jpeg"
+    alt="Foto Abel ">
+
+    <h2 class="gradient">
+        Birthday Star
+    </h2>
+
+    <p>✨ Abel ✨</p>
+
+</section>
+
+<!-- SLIDE 7 -->
+
+<section class="slide">
+
+    <div class="tag">MEMORY GALLERY</div>
+
+    <h2 class="gradient">
+        Galeri Foto
+    </h2>
+
+    <div class="photo-grid">
+
+        <img src="foto/foto1.jpeg" alt="Foto 1">
+
+        <img src="foto/foto2.jpeg" alt="Foto 2">
+
+        <img src="foto/foto3.jpeg" alt="Foto 3">
+
+    </div>
+
+    <p>
+        Beberapa foto untuk hari spesial ini.
+    </p>
+
+</section>
+
+<!-- SLIDE 8 -->
+
+<section class="slide">
+
+    <div class="big-emoji">
+        <div class="float">🤲</div>
+    </div>
+
+    <div class="tag">A LITTLE PRAYER</div>
+
+    <h2 class="gradient">
+        Doa Untukmu
+    </h2>
+
+    <div class="glass">
+
+        <p>
+            Semoga Allah selalu memberikanmu
+            kesehatan, umur yang berkah,
+            rezeki yang melimpah, serta
+            kemudahan dalam setiap urusan.
+        </p>
+
+        <p style="margin-top:12px">
+            Semoga segala cita-cita dan
+            harapanmu bisa tercapai.
+        </p>
+
+        <h3 style="margin-top:18px;color:#d8b4fe">
+            Aamiin ya Rabbal Alamin.
+        </h3>
+
+    </div>
+
+</section>
+
+<!-- SLIDE 9 -->
+
+<section class="slide">
+
+    <div class="big-emoji">
+        <div class="float">💌</div>
+    </div>
+
+    <div class="tag">SPECIAL MESSAGE</div>
+
+    <h2 class="gradient">
+        Pesan Buat Kamu
+    </h2>
+
+    <div class="glass message">
+
+        <p>
+            Selamat ulang tahun, Abel!
+        </p>
+
+        <p>
+            Semoga di umur yang baru ini
+            kamu semakin bahagia, sehat,
+            dan selalu dikelilingi orang-orang
+            yang baik.
+        </p>
+
+        <p>
+            Jangan lupa tetap semangat
+            menjalani hari-hari dan mengejar
+            semua impianmu.
+        </p>
+
+        <p>
+            Semoga tahun ini jadi tahun
+            yang lebih baik dari sebelumnya.
+            Happy birthday! 🎉
+        </p>
+
+    </div>
+
+</section>
+
+<!-- SLIDE 10 -->
+
+<section class="slide">
+
+    <div class="big-emoji">
+        <div class="float">🌐</div>
+    </div>
+
+    <div class="tag">SOCIAL MEDIA</div>
+
+    <h2 class="gradient">
+        Find Abel
+    </h2>
+
+    <div class="social">
+
+        <a href="https://www.tiktok.com/@gwizbqo"
+        target="_blank" rel="noopener">
+
+            <span class="social-icon">🎵</span>
+
+            <div>
+                <strong>TikTok</strong><br>
+                <small>@gwizbqo</small>
+            </div>
+
+        </a>
+
+        <a href="https://www.roblox.com/search/users?keyword=aiyyalea"
+        target="_blank" rel="noopener">
+
+            <span class="social-icon">🎮</span>
+
+            <div>
+                <strong>Roblox</strong><br>
+                <small>@aiyyalea · woi</small>
+            </div>
+
+        </a>
+
+    </div>
+
+</section>
+
+<!-- SLIDE 11 -->
+
+<section class="slide">
+
+    <div class="tag">MINI GAME</div>
+
+    <h2 class="gradient">
+        Pop The Balloons
+    </h2>
+
+    <p>Pecahin semua balonnya!</p>
+
+    <div class="balloon-area"
+    id="balloonArea"></div>
+
+    <p id="score">0 / 8 balon</p>
+
+    <button class="btn"
+    id="gameNext"
+    onclick="nextSlide()"
+    style="display:none;margin-top:12px">
+        Lanjut ➜
+    </button>
+
+    <button class="btn btn-outline"
+    onclick="nextSlide()"
+    style="margin-top:12px">
+        Skip
+    </button>
+
+</section>
+
+<!-- SLIDE 12 -->
+
+<section class="slide">
+
+    <div class="tag">ONE LAST SURPRISE</div>
+
+    <div class="gift"
+    onclick="openFinalGift()">
+        <div class="shake">🎁</div>
+    </div>
+
+    <h2 class="gradient">
+        Hadiah Terakhir
+    </h2>
+
+    <p>Tekan hadiah untuk membukanya.</p>
+
+    <button class="btn"
+    style="margin-top:20px"
+    onclick="openFinalGift()">
+        Buka Hadiah 🎁
+    </button>
+
+</section>
+
+<!-- SLIDE 13 -->
+
+<section class="slide">
+
+    <div class="cake">
+        <div class="float">🎂</div>
+    </div>
+
+    <div class="tag">HAPPY BIRTHDAY</div>
+
+    <h1 class="gradient">
+        Thank You!
+    </h1>
+
+    <p style="margin:20px 0">
+        Selamat ulang tahun ke-16, Abel!
+        Semoga semua harapanmu tercapai.
+    </p>
+
+    <button class="btn"
+    onclick="celebrate()">
+        🎉 Confetti
+    </button>
+
+    <button class="btn btn-outline"
+    style="margin-top:12px"
+    onclick="restartBirthday()">
+        ↻ Ulangi
+    </button>
+
+</section>
+
+<!-- NAVIGATION -->
+
+<nav class="nav" id="nav">
+
+    <button id="prevBtn"
+    onclick="prevSlide()"
+    aria-label="Sebelumnya">
+        ‹
+    </button>
+
+    <div>
+
+        <div id="pageNum">
+            01 / 13
+        </div>
+
+        <div class="dots" id="dots"></div>
+
+    </div>
+
+    <button id="nextBtn"
+    onclick="nextSlide()"
+    aria-label="Selanjutnya">
+        ›
+    </button>
+
+</nav>
+
+</div>
+
+<canvas id="confetti"></canvas>
+
+<script>
+const slides = document.querySelectorAll(".slide");
+const total = slides.length;
+
+const music = document.getElementById("music");
+const musicBtn = document.getElementById("musicBtn");
+
+let current = 0;
+let transitioning = false;
+let popped = 0;
+let gameStarted = false;
+
+/* FULLSCREEN */
+
+function startBirthday(){
+
+    const el = document.documentElement;
+
+    try{
+
+        if(el.requestFullscreen){
+
+            el.requestFullscreen().catch(()=>{});
+
+        }else if(el.webkitRequestFullscreen){
+
+            el.webkitRequestFullscreen();
+
+        }
+
+    }catch(e){}
+
+    music.volume = 0.7;
+
+    music.play().then(()=>{
+
+        musicBtn.textContent = "♫";
+
+    }).catch(()=>{
+
+        musicBtn.textContent = "▶";
+
+    });
+
+    goTo(1);
+
+    celebrate();
+}
+
+/* SMOOTH NAVIGATION */
+
+function goTo(index){
+
+    if(index < 0 || index >= total) return;
+
+    if(index === current || transitioning) return;
+
+    transitioning = true;
+
+    const direction = index > current ? 1 : -1;
+
+    const oldSlide = slides[current];
+    const newSlide = slides[index];
+
+    slides.forEach(slide=>{
+
+        if(slide !== oldSlide && slide !== newSlide){
+
+            slide.classList.remove(
+                "active",
+                "exit-left",
+                "exit-right",
+                "prepare-left"
+            );
+
+        }
+
+    });
+
+    newSlide.classList.remove(
+        "exit-left",
+        "exit-right",
+        "prepare-left"
+    );
+
+    if(direction < 0){
+
+        newSlide.classList.add("prepare-left");
+
+    }
+
+    newSlide.scrollTop = 0;
+
+    void newSlide.offsetWidth;
+
+    oldSlide.classList.remove("active");
+
+    oldSlide.classList.add(
+        direction > 0 ? "exit-left" : "exit-right"
+    );
+
+    newSlide.classList.remove("prepare-left");
+    newSlide.classList.add("active");
+
+    current = index;
+
+    updateUI();
+
+    if(current === 10 && !gameStarted){
+
+        createBalloons();
+
+    }
+
+    if(current === 12){
+
+        celebrate();
+
+    }
+
+    setTimeout(()=>{
+
+        oldSlide.classList.remove(
+            "exit-left",
+            "exit-right"
+        );
+
+        transitioning = false;
+
+    },700);
+}
+
+function nextSlide(){
+
+    goTo(current + 1);
+
+}
+
+function prevSlide(){
+
+    goTo(current - 1);
+
+}
+
+/* UPDATE UI */
+
+function updateUI(){
+
+    document.getElementById("pageNum").textContent =
+    String(current + 1).padStart(2,"0")
+    + " / " + total;
+
+    document.getElementById("progressFill").style.width =
+    ((current + 1) / total * 100) + "%";
+
+    document.getElementById("prevBtn").disabled =
+    current === 0;
+
+    document.getElementById("nextBtn").disabled =
+    current === total - 1;
+
+    document.getElementById("nav").style.display =
+    current === 0 ? "none" : "flex";
+
+    const dots = document.getElementById("dots");
+
+    dots.innerHTML = "";
+
+    for(let i=0;i<total;i++){
+
+        const dot = document.createElement("span");
+
+        dot.className = "dot" +
+        (i === current ? " on" : "");
+
+        dots.appendChild(dot);
+
+    }
+}
+
+/* MUSIC */
+
+function toggleMusic(){
+
+    if(music.paused){
+
+        music.play().catch(()=>{
+
+            alert("Cek file musik/birthday.mp3");
+
+        });
+
+    }else{
+
+        music.pause();
+
+    }
+}
+
+music.addEventListener("play",()=>{
+
+    musicBtn.textContent = "♫";
+
+});
+
+music.addEventListener("pause",()=>{
+
+    musicBtn.textContent = "▶";
+
+});
+
+/* BACKGROUND STARS */
+
+const stars = document.getElementById("stars");
+
+for(let i=0;i<75;i++){
+
+    const s = document.createElement("span");
+
+    s.className = "star";
+
+    s.style.left = Math.random()*100 + "%";
+    s.style.top = Math.random()*100 + "%";
+
+    s.style.animationDelay =
+    Math.random()*3 + "s";
+
+    s.style.animationDuration =
+    1 + Math.random()*3 + "s";
+
+    stars.appendChild(s);
+
+}
+
+/* BALLOON GAME */
+
+function createBalloons(){
+
+    gameStarted = true;
+
+    const area = document.getElementById("balloonArea");
+
+    const colors = [
+        "#a855f7",
+        "#ec4899",
+        "#38bdf8",
+        "#facc15",
+        "#fb7185",
+        "#34d399",
+        "#818cf8",
+        "#f97316"
+    ];
+
+    area.innerHTML = "";
+
+    popped = 0;
+
+    colors.forEach((color,i)=>{
+
+        const b = document.createElement("button");
+
+        b.className = "balloon";
+
+        b.setAttribute("aria-label","Pecahkan balon");
+
+        b.style.setProperty("--c",color);
+
+        b.style.left =
+        (3 + (i%4)*24) + "%";
+
+        b.style.top =
+        (10 + Math.floor(i/4)*48) + "%";
+
+        b.style.animationDelay =
+        (i*.2) + "s";
+
+        b.onclick = ()=>{
+
+            if(b.disabled) return;
+
+            b.disabled = true;
+
+            b.style.transition =
+            "transform .2s, opacity .2s";
+
+            b.style.transform = "scale(1.5)";
+            b.style.opacity = "0";
+
+            setTimeout(()=>b.remove(),200);
+
+            popped++;
+
+            document.getElementById("score").textContent =
+            popped + " / 8 balon";
+
+            if(popped === 8){
+
+                document.getElementById("score").textContent =
+                "🎉 Semua balon berhasil dipecahkan!";
+
+                document.getElementById("gameNext").style.display =
+                "inline-flex";
+
+                celebrate();
+
+            }
+        };
+
+        area.appendChild(b);
+
+    });
+}
+
+/* FINAL GIFT */
+
+function openFinalGift(){
+
+    goTo(12);
+
+}
+
+/* CONFETTI */
+
+const canvas = document.getElementById("confetti");
+const ctx = canvas.getContext("2d");
+
+let particles = [];
+let animation = null;
+
+function resizeCanvas(){
+
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+}
+
+resizeCanvas();
+
+window.addEventListener("resize",resizeCanvas);
+
+function celebrate(){
+
+    const colors = [
+        "#a855f7",
+        "#ec4899",
+        "#facc15",
+        "#38bdf8",
+        "#ffffff",
+        "#34d399"
+    ];
+
+    for(let i=0;i<150;i++){
+
+        particles.push({
+
+            x:Math.random()*canvas.width,
+
+            y:-Math.random()*canvas.height,
+
+            size:4+Math.random()*7,
+
+            speed:2+Math.random()*4,
+
+            drift:Math.random()*3-1.5,
+
+            rotation:Math.random()*360,
+
+            color:colors[
+                Math.floor(Math.random()*colors.length)
+            ]
+
+        });
+
+    }
+
+    if(!animation){
+
+        animateConfetti();
+
+    }
+}
+
+function animateConfetti(){
+
+    ctx.clearRect(
+        0,0,canvas.width,canvas.height
+    );
+
+    particles.forEach(p=>{
+
+        p.y += p.speed;
+        p.x += p.drift;
+        p.rotation += 3;
+
+        ctx.save();
+
+        ctx.translate(p.x,p.y);
+
+        ctx.rotate(p.rotation*Math.PI/180);
+
+        ctx.fillStyle = p.color;
+
+        ctx.fillRect(
+            -p.size/2,
+            -p.size/2,
+            p.size,
+            p.size*.6
+        );
+
+        ctx.restore();
+
+    });
+
+    particles = particles.filter(
+        p=>p.y<canvas.height+20
+    );
+
+    if(particles.length){
+
+        animation = requestAnimationFrame(
+            animateConfetti
+        );
+
+    }else{
+
+        animation = null;
+
+        ctx.clearRect(
+            0,0,canvas.width,canvas.height
+        );
+
+    }
+}
+
+/* RESTART */
+
+function restartBirthday(){
+
+    gameStarted = false;
+    popped = 0;
+
+    document.getElementById("score").textContent =
+    "0 / 8 balon";
+
+    document.getElementById("gameNext").style.display =
+    "none";
+
+    music.currentTime = 0;
+    music.pause();
+
+    goTo(0);
+
+}
+
+/* SWIPE NAVIGATION */
+
+let touchX = 0;
+let touchY = 0;
+
+document.addEventListener("touchstart",e=>{
+
+    touchX = e.changedTouches[0].screenX;
+    touchY = e.changedTouches[0].screenY;
+
+},{passive:true});
+
+document.addEventListener("touchend",e=>{
+
+    if(current === 0 || current === 10) return;
+
+    const dx =
+    e.changedTouches[0].screenX - touchX;
+
+    const dy =
+    e.changedTouches[0].screenY - touchY;
+
+    if(Math.abs(dx)>70 &&
+    Math.abs(dx)>Math.abs(dy)){
+
+        if(dx<0){
+
+            nextSlide();
+
+        }else{
+
+            prevSlide();
+
+        }
+
+    }
+
+},{passive:true});
+
+/* KEYBOARD */
+
+document.addEventListener("keydown",e=>{
+
+    if(e.key === "ArrowRight" && current>0){
+
+        nextSlide();
+
+    }
+
+    if(e.key === "ArrowLeft"){
+
+        prevSlide();
+
+    }
+
+});
+
+updateUI();
+
+</script>
+
+</body>
+</html>
